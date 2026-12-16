@@ -3,6 +3,7 @@ import { FaDiscord, FaSteam } from 'react-icons/fa'
 import { SiChessdotcom } from "react-icons/si";
 import { SiRiotgames } from 'react-icons/si'
 import { FiCopy, FiCheck, FiArrowUpRight } from 'react-icons/fi'
+import { FaSpotify } from "react-icons/fa";
 
 function GamingCard() {
     const [copied, setCopied] = useState('')
@@ -26,6 +27,10 @@ function GamingCard() {
             <h3 className="text-xl font-medium">
                 Gaming
             </h3>
+
+            <p>
+                Currently playing: Valorant, Teamfight Tactics
+            </p>
 
             <div className="flex flex-col gap-4 mt-6">
 
@@ -97,6 +102,26 @@ function GamingCard() {
                         <p className="text-sm">Chess.com</p>
                         <p className="text-muted text-xs">
                             cosmollchess
+                        </p>
+                    </div>
+                
+
+                    <FiArrowUpRight />
+                </a>
+
+                {/* Spotify */}
+                <a
+                    href="https://open.spotify.com/user/skyloxxuniverse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 hover:text-accent transition-colors"
+                >
+                    <FaSpotify className="text-2xl" />
+
+                    <div className="flex-1">
+                        <p className="text-sm">Spotify</p>
+                        <p className="text-muted text-xs">
+                            Jensen Suhenda
                         </p>
                     </div>
                 
