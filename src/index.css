@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-background: #101010;
+    --color-surface: #1c1c1c;
+    --color-foreground: #eaeaea;
+    --color-muted: #909090;
+    --color-accent: #a8c5b5;
+
+    --font-sans: "Instrument Sans", sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+/* Animated mesh background */
+
+.mesh-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    background: var(--color-background);
+}
+
+.mesh-orb {
+    position: absolute;
+    width: 65vw;
+    height: 65vw;
+    opacity: 0.6;
+    animation: drift 25s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    background: radial-gradient(
+        circle, #244b3b 0%, transparent 70%
+    );
+    top: -25%;
+    right: -15%;
+}
+
+.orb-2 {
+    background: radial-gradient(
+        circle, #182d49 0%, transparent 70%
+    );
+    bottom: -40%;
+    right: 15%;
+    animation-delay: -8s;
+}
+
+.orb-3 {
+    background: radial-gradient(
+        circle, #194943 0%, transparent 70%
+    );
+    top: 30%;
+    left: -25%;
+    animation-delay: -16s;
+}
+
+@keyframes drift {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(10%, 10%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mesh-orb {
+        animation: none;
+    }
+}
